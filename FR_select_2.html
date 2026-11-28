@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* 背景を完全に透明にしてOBSの赤枠に重ねる */
+        body {
+            margin: 0;
+            width: 1920px;
+            height: 1080px;
+            background: transparent;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+#p1-twitter, #p2-twitter ,#role-name{
+            font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+            font-weight: bold;
+        }
+
+     #round-name {
+    font-family: 'Arial Black', 'Impact', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* --- 左側（右揃え） --- */
+#p1-name {
+position: absolute; left: 560px; top: 10px;
+font-size: 60px; font-weight: bold; color: #fff;
+text-align: right; transform: translateX(-100%); width: 500px;
+}
+#p1-twitter {
+position: absolute; left: 560px; top: 88px;
+font-size: 30px; color: #aaa;
+text-align: right; transform: translateX(-100%); width: 400px;
+}
+
+/* --- 右側（左揃え） --- */
+#p2-name {
+position: absolute; left: 1360px; top: 10px;
+font-size: 60px; font-weight: bold; color: #fff;
+text-align: left; width: 500px;
+}
+#p2-twitter {
+position: absolute; left: 1360px; top: 88px;
+font-size: 30px; color: #aaa;
+text-align: left; width: 400px;
+}
+
+/* --- 中央揃えグループ --- */
+.score { height: 200px; object-fit: contain; }
+#score1 {
+position: absolute; left: 600px; top: -80px;
+transform: translateX(-50%);
+}
+#score2 {
+position: absolute; left: 1335px; top: -80px;
+transform: translateX(-50%);
+}
+
+#teamScore1 {
+position: absolute; left: 730px; top: 38px;
+font-size: 60px; color: #fff;
+text-align: center; transform: translateX(-50%); width: 60px;
+}
+#teamScore2 {
+position: absolute; left: 1190px; top: 38px;
+font-size: 60px; color: #fff;
+text-align: center; transform: translateX(-50%); width: 60px;
+}
+
+#round-name {
+position: absolute; left: 960px; top: 105px;
+font-size: 60px; color: #fff;
+text-align: center; transform: translateX(-50%); width: 800px;
+}
+#role-name {
+position: absolute; left: 960px; top: 160px;
+font-size: 60px; color: #fff;
+text-align: center; transform: translateX(-50%); width: 800px;
+}
+
+.icon { width: 200px; height: 200px; object-fit: cover; }
+.logo { max-height: 600px; object-fit: contain; }
+
+#p1-icon { position: absolute; left: 0px; top: 0px; }
+#p2-icon { position: absolute; right: 0px; top: 0px; }
+#p1-logo { position: absolute; left: -350px; top: 400px; transform:rotate(90deg);}
+#p2-logo { position: absolute; right: -350px; top: 250px; transform:rotate(-90deg);}
+
+
+/* --- 選出画面追加要素（仮座標：レイアウト画像に合わせて調整してください） --- */
+.pick-text {
+    position: absolute;
+    width: 216px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+}
+.pick-img {
+position: absolute; width: 216px; height: 216px;
+object-fit: contain;
+}
+</style>
+</head>
+<body>
+
+<div id="p1-name"></div>
+<div id="p2-name"></div>
+<div id="p1-twitter"></div>
+<div id="p2-twitter"></div>
+<div id="teamScore1">0</div>
+<div id="teamScore2">0</div>
+<div id="round-name"></div>
+<div id="role-name"></div>
+
+<img id="p1-icon" class="icon" src="">
+<img id="p2-icon" class="icon" src="">
+<img id="p1-logo" class="logo" src="">
+<img id="p2-logo" class="logo" src="">
+<img id="score1" class="score" src="">
+<img id="score2" class="score" src="">
+
+<!-- 選出文字12個（3行 × 4列：0〜11） -->
+<!-- 1行目 -->
+<div id="pick-text-0" class="pick-text" style="top: 190px; left: 263px;"></div>
+<div id="pick-text-1" class="pick-text" style="top: 190px; left: 543px;"></div>
+<div id="pick-text-2" class="pick-text" style="top: 475px; left: 263px;"></div>
+<div id="pick-text-3" class="pick-text" style="top: 475px; left: 543px;"></div>
+
+<!-- 2行目 -->
+<div id="pick-text-4" class="pick-text" style="top: 760px; left: 263px;"></div>
+<div id="pick-text-5" class="pick-text" style="top: 760px; left: 543px;"></div>
+<div id="pick-text-6" class="pick-text" style="top: 190px; left: 1160px;"></div>
+<div id="pick-text-7" class="pick-text" style="top: 190px; left: 1440px;"></div>
+
+<!-- 3行目 -->
+<div id="pick-text-8" class="pick-text" style="top: 475px; left: 1160px;"></div>
+<div id="pick-text-9" class="pick-text" style="top: 475px; left: 1440px;"></div>
+<div id="pick-text-10" class="pick-text" style="top: 760px; left: 1160px;"></div>
+<div id="pick-text-11" class="pick-text" style="top: 760px; left: 1440px;"></div>
+
+<!-- 画像12個（H11:K13を左上から横順に0〜11） -->
+<img id="pick-img-0" class="pick-img" style="top: 245px; left: 263px;" src="">
+<img id="pick-img-1" class="pick-img" style="top: 245px; left: 543px;" src="">
+<img id="pick-img-2" class="pick-img" style="top: 245px; left: 1160px;" src="">
+<img id="pick-img-3" class="pick-img" style="top: 245px; left: 1440px;" src="">
+
+<img id="pick-img-4" class="pick-img" style="top: 527px; left: 263px;" src="">
+<img id="pick-img-5" class="pick-img" style="top: 527px; left: 543px;" src="">
+<img id="pick-img-6" class="pick-img" style="top: 527px; left: 1160px;" src="">
+<img id="pick-img-7" class="pick-img" style="top: 527px; left: 1440px;" src="">
+
+<img id="pick-img-8" class="pick-img" style="top: 809px; left: 263px;" src="">
+<img id="pick-img-9" class="pick-img" style="top: 809px; left: 543px;" src="">
+<img id="pick-img-10" class="pick-img" style="top: 809px; left: 1160px;" src="">
+<img id="pick-img-11" class="pick-img" style="top: 809px; left: 1440px;" src="">
+
+<script>
+// サブ用(pick2.html)にする場合は ch=2 に変更
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxYjAiPoXldEZTjR54m_G7DwazDv4O2XswCAem8sK6Sz4osU9eAMzPTWCv6rNjfyMx4Sw/exec?type=pick&ch=2';
+
+async function update() {
+try {
+const res = await fetch(GAS_URL);
+const d = await res.json();
+
+document.getElementById('p1-name').innerText = d.p1Name || "";
+document.getElementById('p2-name').innerText = d.p2Name || "";
+document.getElementById('p1-twitter').innerText = d.p1Twitter || "";
+document.getElementById('p2-twitter').innerText = d.p2Twitter || "";
+document.getElementById('teamScore1').innerText = d.teamScore1 ?? 0;
+document.getElementById('teamScore2').innerText = d.teamScore2 ?? 0;
+document.getElementById('round-name').innerText = d.roundName || "";
+document.getElementById('role-name').innerText = d.roleName || "";
+
+updateImage('p1-icon', d.p1Icon);
+updateImage('p2-icon', d.p2Icon);
+updateImage('p1-logo', d.p1Logo);
+updateImage('p2-logo', d.p2Logo);
+updateImage('score1', d.score1);
+updateImage('score2', d.score2);
+
+const pickTexts = [
+    ...(Array.isArray(d.leftTexts) ? d.leftTexts : []),
+    ...(Array.isArray(d.rightTexts) ? d.rightTexts : [])
+];
+pickTexts.forEach((txt, i) => {
+    const el = document.getElementById('pick-text-' + i);
+    if (el) el.innerText = txt || "";
+});
+if (Array.isArray(d.pickImages)) {
+d.pickImages.forEach((url, i) => {
+updateImage('pick-img-' + i, url);
+});
+}
+} catch (e) {
+console.error("データ取得エラー:", e);
+}
+}
+
+function updateImage(id, url) {
+const el = document.getElementById(id);
+if (!el) return;
+if (url && el.src !== url) {
+el.src = url;
+} else if (!url && el.src) {
+el.src = "";
+}
+}
+
+update();
+setInterval(update, 3000);
+</script>
+</body>
+</html>
+

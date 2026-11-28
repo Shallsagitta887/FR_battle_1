@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* 背景を完全に透明にしてOBSの赤枠に重ねる */
+        body {
+            margin: 0;
+            width: 1920px;
+            height: 1080px;
+            background: transparent;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+#p1-twitter, #p2-twitter ,#role-name{
+            font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+            font-weight: bold;
+        }
+
+     #round-name {
+    font-family: 'Arial Black', 'Impact', 'Yu Gothic UI', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+}
+        /*- */
+/* --- 左側（右揃え） --- */
+        #p1-name { 
+            position: absolute; left: 560px; top: 10px; 
+            font-size: 60px; font-weight: bold; color: #fff; 
+            text-align: right; transform: translateX(-100%); width: 500px; 
+        }
+        #p1-twitter { 
+            position: absolute; left: 560px; top: 88px; 
+            font-size: 30px; color: #aaa; 
+            text-align: right; transform: translateX(-100%); width: 400px; 
+        }
+
+        /* --- 右側（左揃え） --- */
+        #p2-name { 
+            position: absolute; left: 1360px; top: 10px; 
+            font-size: 60px; font-weight: bold; color: #fff; 
+            text-align: left; width: 500px; 
+        }
+        #p2-twitter { 
+            position: absolute; left: 1360px; top: 88px; 
+            font-size: 30px; color: #aaa; 
+            text-align: left; width: 400px; 
+        }
+
+        /* --- 中央揃えグループ --- */
+        .score{ height: 200px; object-fit: contain; } 
+#score1 { 
+    position: absolute; left: 600px; top: -80px; 
+    transform: translateX(-50%); 
+}
+#score2 { 
+    position: absolute; left: 1335px; top: -80px; 
+    transform: translateX(-50%); 
+}
+
+        #teamScore1 { 
+            position: absolute; left: 730px; top: 38px; 
+            font-size: 60px; color: #fff; 
+            text-align: center; transform: translateX(-50%); width: 60px; 
+        }
+        #teamScore2 { 
+            position: absolute; left: 1190px; top: 38px; 
+            font-size: 60px; color: #fff; 
+            text-align: center; transform: translateX(-50%); width: 60px; 
+        }
+
+        #round-name { 
+            position: absolute; left: 960px; top: 105px; 
+            font-size: 60px; color: #fff; 
+            text-align: center; transform: translateX(-50%); width: 800px; 
+        }
+        #role-name  { 
+            position: absolute; left: 960px; top: 165px; 
+            font-size: 60px; color: #fff; 
+            text-align: center; transform: translateX(-50%); width: 800px; 
+        }
+
+
+        .icon { width: 200px; height: 200px; object-fit: cover; }
+        .logo { max-height: 600px; object-fit: contain; }
+
+        #p1-icon { position: absolute; left: 0px; top: 0px; }
+        #p2-icon { position: absolute; right:10px; top: 0px; }
+        #p1-logo { position: absolute; left: -350px; top: 400px; transform: rotate(90deg); }
+        #p2-logo { position: absolute; right: -350px; top:250px; transform: rotate(-90deg); }
+    </style>
+</head>
+<body>
+
+    <div id="p1-name"></div>
+    <div id="p2-name"></div>
+    <div id="p1-twitter"></div>
+    <div id="p2-twitter"></div>
+    <div id="teamScore1">0</div>
+    <div id="teamScore2">0</div>
+    <div id="round-name"></div>
+    <div id="role-name"></div>
+    
+    <img id="p1-icon" class="icon" src="">
+    <img id="p2-icon" class="icon" src="">
+    <img id="p1-logo" class="logo" src="">
+    <img id="p2-logo" class="logo" src="">
+    <img id="score1" class="score" src="">
+    <img id="score2" class="score" src="">
+
+
+    <script>
+        // utamaro
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbxYjAiPoXldEZTjR54m_G7DwazDv4O2XswCAem8sK6Sz4osU9eAMzPTWCv6rNjfyMx4Sw/exec?type=battle%ch=1';
+
+        async function update() {
+            try {
+                const res = await fetch(GAS_URL);
+                const d = await res.json();
+
+                // 文字・数字は確実に即時反映
+                document.getElementById('p1-name').innerText = d.p1Name || "";
+                document.getElementById('p2-name').innerText = d.p2Name || "";
+                document.getElementById('p1-twitter').innerText = d.p1Twitter || "";
+                document.getElementById('p2-twitter').innerText = d.p2Twitter || "";
+                                document.getElementById('teamScore1').innerText = d.teamScore1 ?? 0;
+                document.getElementById('teamScore2').innerText = d.teamScore2 ?? 0;
+                document.getElementById('round-name').innerText = d.roundName || "";
+                document.getElementById('role-name').innerText = d.roleName || "";
+
+                // 画像はURLが変化した時だけ読み込み直す（チカチカ防止）
+                updateImage('p1-icon', d.p1Icon);
+                updateImage('p2-icon', d.p2Icon);
+                updateImage('p1-logo', d.p1Logo);
+                updateImage('p2-logo', d.p2Logo);
+updateImage('score1', d.score1);
+updateImage('score2', d.score2);
+            } catch (e) {
+                console.error("データ取得エラー:", e);
+            }
+        }
+
+        function updateImage(id, url) {
+            const el = document.getElementById(id);
+            if (url && el.src !== url) {
+                el.src = url;
+            } else if (!url && el.src) {
+                el.src = "";
+            }
+        }
+
+        // 初回実行 ＆ 2秒ごとに自動更新
+update();
+        setInterval(update, 3000);
+    </script>
+</body>
+</html>
