@@ -76,7 +76,7 @@ font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 800px;
 }
 #role-name {
-position: absolute; left: 960px; top: 160px;
+position: absolute; left: 960px; top: 170px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 800px;
 }
@@ -128,20 +128,20 @@ object-fit: contain;
 <!-- 1行目 -->
 <div id="pick-text-0" class="pick-text" style="top: 190px; left: 263px;"></div>
 <div id="pick-text-1" class="pick-text" style="top: 190px; left: 543px;"></div>
-<div id="pick-text-2" class="pick-text" style="top: 475px; left: 263px;"></div>
-<div id="pick-text-3" class="pick-text" style="top: 475px; left: 543px;"></div>
+<div id="pick-text-2" class="pick-text" style="top: 470px; left: 263px;"></div>
+<div id="pick-text-3" class="pick-text" style="top: 470px; left: 543px;"></div>
 
 <!-- 2行目 -->
-<div id="pick-text-4" class="pick-text" style="top: 760px; left: 263px;"></div>
-<div id="pick-text-5" class="pick-text" style="top: 760px; left: 543px;"></div>
+<div id="pick-text-4" class="pick-text" style="top: 753px; left: 263px;"></div>
+<div id="pick-text-5" class="pick-text" style="top: 753px; left: 543px;"></div>
 <div id="pick-text-6" class="pick-text" style="top: 190px; left: 1160px;"></div>
 <div id="pick-text-7" class="pick-text" style="top: 190px; left: 1440px;"></div>
 
 <!-- 3行目 -->
-<div id="pick-text-8" class="pick-text" style="top: 475px; left: 1160px;"></div>
-<div id="pick-text-9" class="pick-text" style="top: 475px; left: 1440px;"></div>
-<div id="pick-text-10" class="pick-text" style="top: 760px; left: 1160px;"></div>
-<div id="pick-text-11" class="pick-text" style="top: 760px; left: 1440px;"></div>
+<div id="pick-text-8" class="pick-text" style="top: 470px; left: 1160px;"></div>
+<div id="pick-text-9" class="pick-text" style="top: 470px; left: 1440px;"></div>
+<div id="pick-text-10" class="pick-text" style="top: 753px; left: 1160px;"></div>
+<div id="pick-text-11" class="pick-text" style="top: 753px; left: 1440px;"></div>
 
 <!-- 画像12個（H11:K13を左上から横順に0〜11） -->
 <img id="pick-img-0" class="pick-img" style="top: 245px; left: 263px;" src="">
@@ -154,19 +154,32 @@ object-fit: contain;
 <img id="pick-img-6" class="pick-img" style="top: 527px; left: 1160px;" src="">
 <img id="pick-img-7" class="pick-img" style="top: 527px; left: 1440px;" src="">
 
-<img id="pick-img-8" class="pick-img" style="top: 809px; left: 263px;" src="">
-<img id="pick-img-9" class="pick-img" style="top: 809px; left: 543px;" src="">
-<img id="pick-img-10" class="pick-img" style="top: 809px; left: 1160px;" src="">
-<img id="pick-img-11" class="pick-img" style="top: 809px; left: 1440px;" src="">
+<img id="pick-img-8" class="pick-img" style="top: 807px; left: 263px;" src="">
+<img id="pick-img-9" class="pick-img" style="top: 807px; left: 543px;" src="">
+<img id="pick-img-10" class="pick-img" style="top: 807px; left: 1160px;" src="">
+<img id="pick-img-11" class="pick-img" style="top: 807px; left: 1440px;" src="">
 
 <script>
 // サブ用(pick2.html)にする場合は ch=2 に変更
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxYjAiPoXldEZTjR54m_G7DwazDv4O2XswCAem8sK6Sz4osU9eAMzPTWCv6rNjfyMx4Sw/exec?type=pick&ch=2';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzAsuCDqfJ8E296GjgC_UwrE42aHd70GX-lLFI0VpPpTAt0lGBXQOvnRDQz6QV5PvdFHg/exec?type=pick&ch=2';
+
+// OBSの内蔵ブラウザでは fetch がCORSで止められるため、scriptタグ(JSONP)で読み込む
+function loadJsonp(url) {
+  return new Promise(function (resolve, reject) {
+    var name = 'cb_' + Date.now();
+    var s = document.createElement('script');
+    var timer = setTimeout(function () { cleanup(); reject(new Error('タイムアウト')); }, 10000);
+    function cleanup() { clearTimeout(timer); delete window[name]; s.remove(); }
+    window[name] = function (d) { cleanup(); resolve(d); };
+    s.onerror = function () { cleanup(); reject(new Error('JSONP失敗')); };
+    s.src = url + '&callback=' + name;
+    document.body.appendChild(s);
+  });
+}
 
 async function update() {
 try {
-const res = await fetch(GAS_URL);
-const d = await res.json();
+const d = await loadJsonp(GAS_URL);
 
 document.getElementById('p1-name').innerText = d.p1Name || "";
 document.getElementById('p2-name').innerText = d.p2Name || "";
@@ -217,4 +230,3 @@ setInterval(update, 3000);
 </script>
 </body>
 </html>
-
