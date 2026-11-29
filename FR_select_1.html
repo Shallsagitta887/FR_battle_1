@@ -163,10 +163,23 @@ object-fit: contain;
 // サブ用(pick2.html)にする場合は ch=2 に変更
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWTEV9hKRhf0b1PynwsNNvSG0mJleCba01p8eqzpwLt1s6a_Uv8ug6Jd4tVWMlcO-Z2g/exec?type=pick&ch=1';
 
+// OBSの内蔵ブラウザでは fetch がCORSで止められるため、scriptタグ(JSONP)で読み込む
+function loadJsonp(url) {
+  return new Promise(function (resolve, reject) {
+    var name = 'cb_' + Date.now();
+    var s = document.createElement('script');
+    var timer = setTimeout(function () { cleanup(); reject(new Error('タイムアウト')); }, 10000);
+    function cleanup() { clearTimeout(timer); delete window[name]; s.remove(); }
+    window[name] = function (d) { cleanup(); resolve(d); };
+    s.onerror = function () { cleanup(); reject(new Error('JSONP失敗')); };
+    s.src = url + '&callback=' + name;
+    document.body.appendChild(s);
+  });
+}
+
 async function update() {
 try {
-const res = await fetch(GAS_URL);
-const d = await res.json();
+const d = await loadJsonp(GAS_URL);
 
 document.getElementById('p1-name').innerText = d.p1Name || "";
 document.getElementById('p2-name').innerText = d.p2Name || "";
