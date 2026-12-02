@@ -26,26 +26,26 @@
 
 /* --- 左側（右揃え） --- */
 #p1-name {
-position: absolute; left: 560px; top: 10px;
-font-size: 60px; font-weight: bold; color: #fff;
-text-align: right; transform: translateX(-100%); width: 500px;
+position: absolute; left: 390px; top: 10px;
+font-size: 57px; font-weight: bold; color: #fff;
+text-align: center; transform: translateX(-50%); width: 500px;
 }
 #p1-twitter {
-position: absolute; left: 560px; top: 88px;
+position: absolute; left: 390px; top: 88px;
 font-size: 30px; color: #aaa;
-text-align: right; transform: translateX(-100%); width: 400px;
+text-align: center; transform: translateX(-50%); width: 400px;
 }
 
 /* --- 右側（左揃え） --- */
 #p2-name {
-position: absolute; left: 1360px; top: 10px;
-font-size: 60px; font-weight: bold; color: #fff;
-text-align: left; width: 500px;
+position: absolute; left: 1530px; top: 10px;
+font-size: 57px; font-weight: bold; color: #fff;
+text-align: center; transform: translateX(-50%); width: 500px;
 }
 #p2-twitter {
-position: absolute; left: 1360px; top: 88px;
+position: absolute; left: 1530px; top: 88px;
 font-size: 30px; color: #aaa;
-text-align: left; width: 400px;
+text-align: center; transform: translateX(-50%); width: 400px;
 }
 
 /* --- 中央揃えグループ --- */
@@ -60,12 +60,12 @@ transform: translateX(-50%);
 }
 
 #teamScore1 {
-position: absolute; left: 730px; top: 38px;
+position: absolute; left: 720px; top: 36px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 60px;
 }
 #teamScore2 {
-position: absolute; left: 1190px; top: 38px;
+position: absolute; left: 1200px; top: 36px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 60px;
 }
@@ -82,13 +82,31 @@ text-align: center; transform: translateX(-50%); width: 800px;
 }
 
 .icon { width: 200px; height: 200px; object-fit: cover; }
-.logo { max-height: 600px; object-fit: contain; }
+.logo-box {
+  position: absolute;
+  width: 380px;
+  height: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+#p1-logo-box { left: -100px; top: 250px; }
+#p2-logo-box { right:-100px; top: 200px; }
+
+.logo-box .logo {
+  max-width: 1200px;
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center center;
+}
+#p1-logo { transform: rotate(90deg); }
+#p2-logo { transform: rotate(-90deg); }
 
 #p1-icon { position: absolute; left: 0px; top: 0px; }
 #p2-icon { position: absolute; right: 0px; top: 0px; }
-#p1-logo { position: absolute; left: -350px; top: 400px; transform:rotate(90deg);}
-#p2-logo { position: absolute; right: -350px; top: 250px; transform:rotate(-90deg);}
-
 
 /* --- 選出画面追加要素（仮座標：レイアウト画像に合わせて調整してください） --- */
 .pick-text {
@@ -119,8 +137,12 @@ object-fit: contain;
 
 <img id="p1-icon" class="icon" src="">
 <img id="p2-icon" class="icon" src="">
-<img id="p1-logo" class="logo" src="">
-<img id="p2-logo" class="logo" src="">
+<div id="p1-logo-box" class="logo-box">
+  <img id="p1-logo" class="logo" src="">
+</div>
+<div id="p2-logo-box" class="logo-box">
+  <img id="p2-logo" class="logo" src="">
+</div>
 <img id="score1" class="score" src="">
 <img id="score2" class="score" src="">
 
