@@ -166,7 +166,7 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbxYjAiPoXldEZTjR54m_G7D
 async function update() {
 try {
 const res = await fetch(GAS_URL);
-const d = await res.json();
+const d = await loadJsonp(GAS_URL);
 
 document.getElementById('p1-name').innerText = d.p1Name || "";
 document.getElementById('p2-name').innerText = d.p2Name || "";

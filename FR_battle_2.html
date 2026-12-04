@@ -116,8 +116,8 @@
 
         async function update() {
             try {
-                const res = await fetch(GAS_URL);
-                const d = await res.json();
+                const d = await loadJsonp(GAS_URL);
+
 
                 // 文字・数字は確実に即時反映
                 document.getElementById('p1-name').innerText = d.p1Name || "";
