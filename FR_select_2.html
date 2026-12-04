@@ -26,26 +26,26 @@
 
 /* --- 左側（右揃え） --- */
 #p1-name {
-position: absolute; left: 560px; top: 10px;
-font-size: 60px; font-weight: bold; color: #fff;
-text-align: right; transform: translateX(-100%); width: 500px;
+position: absolute; left: 390px; top: 10px;
+font-size: 57px; font-weight: bold; color: #fff;
+text-align: center; transform: translateX(-50%); width: 500px;
 }
 #p1-twitter {
-position: absolute; left: 560px; top: 88px;
+position: absolute; left: 390px; top: 88px;
 font-size: 30px; color: #aaa;
-text-align: right; transform: translateX(-100%); width: 400px;
+text-align: center; transform: translateX(-50%); width: 400px;
 }
 
 /* --- 右側（左揃え） --- */
 #p2-name {
-position: absolute; left: 1360px; top: 10px;
-font-size: 60px; font-weight: bold; color: #fff;
-text-align: left; width: 500px;
+position: absolute; left: 1530px; top: 10px;
+font-size: 57px; font-weight: bold; color: #fff;
+text-align: center; transform: translateX(-50%); width: 500px;
 }
 #p2-twitter {
-position: absolute; left: 1360px; top: 88px;
+position: absolute; left: 1530px; top: 88px;
 font-size: 30px; color: #aaa;
-text-align: left; width: 400px;
+text-align: center; transform: translateX(-50%); width: 400px;
 }
 
 /* --- 中央揃えグループ --- */
@@ -60,12 +60,12 @@ transform: translateX(-50%);
 }
 
 #teamScore1 {
-position: absolute; left: 730px; top: 38px;
+position: absolute; left: 720px; top: 36px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 60px;
 }
 #teamScore2 {
-position: absolute; left: 1190px; top: 38px;
+position: absolute; left: 1200px; top: 36px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 60px;
 }
@@ -76,19 +76,37 @@ font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 800px;
 }
 #role-name {
-position: absolute; left: 960px; top: 160px;
+position: absolute; left: 960px; top: 170px;
 font-size: 60px; color: #fff;
 text-align: center; transform: translateX(-50%); width: 800px;
 }
 
 .icon { width: 200px; height: 200px; object-fit: cover; }
-.logo { max-height: 600px; object-fit: contain; }
+.logo-box {
+  position: absolute;
+  width: 380px;
+  height: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+#p1-logo-box { left: -100px; top: 250px; }
+#p2-logo-box { right:-100px; top: 200px; }
+
+.logo-box .logo {
+  max-width: 1200px;
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center center;
+}
+#p1-logo { transform: rotate(90deg); }
+#p2-logo { transform: rotate(-90deg); }
 
 #p1-icon { position: absolute; left: 0px; top: 0px; }
 #p2-icon { position: absolute; right: 0px; top: 0px; }
-#p1-logo { position: absolute; left: -350px; top: 400px; transform:rotate(90deg);}
-#p2-logo { position: absolute; right: -350px; top: 250px; transform:rotate(-90deg);}
-
 
 /* --- 選出画面追加要素（仮座標：レイアウト画像に合わせて調整してください） --- */
 .pick-text {
@@ -119,8 +137,12 @@ object-fit: contain;
 
 <img id="p1-icon" class="icon" src="">
 <img id="p2-icon" class="icon" src="">
-<img id="p1-logo" class="logo" src="">
-<img id="p2-logo" class="logo" src="">
+<div id="p1-logo-box" class="logo-box">
+  <img id="p1-logo" class="logo" src="">
+</div>
+<div id="p2-logo-box" class="logo-box">
+  <img id="p2-logo" class="logo" src="">
+</div>
 <img id="score1" class="score" src="">
 <img id="score2" class="score" src="">
 
@@ -128,20 +150,20 @@ object-fit: contain;
 <!-- 1行目 -->
 <div id="pick-text-0" class="pick-text" style="top: 190px; left: 263px;"></div>
 <div id="pick-text-1" class="pick-text" style="top: 190px; left: 543px;"></div>
-<div id="pick-text-2" class="pick-text" style="top: 475px; left: 263px;"></div>
-<div id="pick-text-3" class="pick-text" style="top: 475px; left: 543px;"></div>
+<div id="pick-text-2" class="pick-text" style="top: 470px; left: 263px;"></div>
+<div id="pick-text-3" class="pick-text" style="top: 470px; left: 543px;"></div>
 
 <!-- 2行目 -->
-<div id="pick-text-4" class="pick-text" style="top: 760px; left: 263px;"></div>
-<div id="pick-text-5" class="pick-text" style="top: 760px; left: 543px;"></div>
+<div id="pick-text-4" class="pick-text" style="top: 753px; left: 263px;"></div>
+<div id="pick-text-5" class="pick-text" style="top: 753px; left: 543px;"></div>
 <div id="pick-text-6" class="pick-text" style="top: 190px; left: 1160px;"></div>
 <div id="pick-text-7" class="pick-text" style="top: 190px; left: 1440px;"></div>
 
 <!-- 3行目 -->
-<div id="pick-text-8" class="pick-text" style="top: 475px; left: 1160px;"></div>
-<div id="pick-text-9" class="pick-text" style="top: 475px; left: 1440px;"></div>
-<div id="pick-text-10" class="pick-text" style="top: 760px; left: 1160px;"></div>
-<div id="pick-text-11" class="pick-text" style="top: 760px; left: 1440px;"></div>
+<div id="pick-text-8" class="pick-text" style="top: 470px; left: 1160px;"></div>
+<div id="pick-text-9" class="pick-text" style="top: 470px; left: 1440px;"></div>
+<div id="pick-text-10" class="pick-text" style="top: 753px; left: 1160px;"></div>
+<div id="pick-text-11" class="pick-text" style="top: 753px; left: 1440px;"></div>
 
 <!-- 画像12個（H11:K13を左上から横順に0〜11） -->
 <img id="pick-img-0" class="pick-img" style="top: 245px; left: 263px;" src="">
@@ -154,18 +176,31 @@ object-fit: contain;
 <img id="pick-img-6" class="pick-img" style="top: 527px; left: 1160px;" src="">
 <img id="pick-img-7" class="pick-img" style="top: 527px; left: 1440px;" src="">
 
-<img id="pick-img-8" class="pick-img" style="top: 809px; left: 263px;" src="">
-<img id="pick-img-9" class="pick-img" style="top: 809px; left: 543px;" src="">
-<img id="pick-img-10" class="pick-img" style="top: 809px; left: 1160px;" src="">
-<img id="pick-img-11" class="pick-img" style="top: 809px; left: 1440px;" src="">
+<img id="pick-img-8" class="pick-img" style="top: 807px; left: 263px;" src="">
+<img id="pick-img-9" class="pick-img" style="top: 807px; left: 543px;" src="">
+<img id="pick-img-10" class="pick-img" style="top: 807px; left: 1160px;" src="">
+<img id="pick-img-11" class="pick-img" style="top: 807px; left: 1440px;" src="">
 
 <script>
 // サブ用(pick2.html)にする場合は ch=2 に変更
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxYjAiPoXldEZTjR54m_G7DwazDv4O2XswCAem8sK6Sz4osU9eAMzPTWCv6rNjfyMx4Sw/exec?type=pick&ch=2';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzAsuCDqfJ8E296GjgC_UwrE42aHd70GX-lLFI0VpPpTAt0lGBXQOvnRDQz6QV5PvdFHg/exec?type=pick&ch=2';
+
+// OBSの内蔵ブラウザでは fetch がCORSで止められるため、scriptタグ(JSONP)で読み込む
+function loadJsonp(url) {
+  return new Promise(function (resolve, reject) {
+    var name = 'cb_' + Date.now();
+    var s = document.createElement('script');
+    var timer = setTimeout(function () { cleanup(); reject(new Error('タイムアウト')); }, 10000);
+    function cleanup() { clearTimeout(timer); delete window[name]; s.remove(); }
+    window[name] = function (d) { cleanup(); resolve(d); };
+    s.onerror = function () { cleanup(); reject(new Error('JSONP失敗')); };
+    s.src = url + '&callback=' + name;
+    document.body.appendChild(s);
+  });
+}
 
 async function update() {
 try {
-const res = await fetch(GAS_URL);
 const d = await loadJsonp(GAS_URL);
 
 document.getElementById('p1-name').innerText = d.p1Name || "";
@@ -217,4 +252,3 @@ setInterval(update, 5000);
 </script>
 </body>
 </html>
-
